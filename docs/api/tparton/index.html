@@ -61,12 +61,12 @@ python -m tparton t input.dat 3.1 10.6 --morp plus -o output.dat
 from tparton.t_evolution import evolve as t_evolve
 
 # Evolve using Mellin method (faster)
-result = m_evolve(input_pdf, Q0_squared=3.1, Q_squared=10.6, 
-                  morp='plus', order='NLO')
+result = m_evolve(input_pdf, Q0_2=3.1, Q2=10.6, 
+                  morp='plus', order=2)
 
 # Evolve using direct integration (more control over discretization)
-result = t_evolve(input_pdf, Q0_squared=3.1, Q_squared=10.6,
-                  morp='plus', order='NLO')
+result = t_evolve(input_pdf, Q0_2=3.1, Q2=10.6,
+                  morp='plus', order=2)
 </code></pre>
 <h2 id="navigation">Navigation</h2>
 <ul>

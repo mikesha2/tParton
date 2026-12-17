@@ -97,8 +97,8 @@ Or import and use the package programmatically:
 
 ```python
 from tparton.m_evolution import evolve
-result = evolve(input_pdf, Q0_squared=3.1, Q_squared=10.6, 
-                morp='plus', order='NLO')
+result = evolve(input_pdf, Q0_2=3.1, Q2=10.6, 
+                morp='plus', order=2)
 ```
 
 Complete online documentation of the API and detailed examples are available on the [GitHub Pages](https://mikesha2.github.io/tParton/) associated with the repository.

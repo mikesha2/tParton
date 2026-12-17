@@ -227,19 +227,19 @@ from tparton.t_evolution import evolve as t_evolve
 # Evolve using Mellin method
 result = m_evolve(
     input_pdf, 
-    Q0_squared=3.1,  # Initial scale (GeV²)
-    Q_squared=10.6,   # Final scale (GeV²)
+    Q0_2=3.1,         # Initial scale (GeV²)
+    Q2=10.6,          # Final scale (GeV²)
     morp='plus',      # Distribution type: 'plus' or 'minus'
-    order='NLO'       # 'LO' or 'NLO'
+    order=2           # 1 for LO, 2 for NLO
 )
 
 # Evolve using direct integration
 result = t_evolve(
     input_pdf,
-    Q0_squared=3.1,
-    Q_squared=10.6,
+    Q0_2=3.1,
+    Q2=10.6,
     morp='plus',
-    order='NLO'
+    order=2
 )</code></pre>
         </div>
 

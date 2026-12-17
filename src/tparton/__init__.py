@@ -25,12 +25,12 @@ Python API::
     from tparton.t_evolution import evolve as t_evolve
     
     # Evolve using Mellin method (faster)
-    result = m_evolve(input_pdf, Q0_squared=3.1, Q_squared=10.6, 
-                      morp='plus', order='NLO')
+    result = m_evolve(input_pdf, Q0_2=3.1, Q2=10.6, 
+                      morp='plus', order=2)
     
     # Evolve using direct integration (more control over discretization)
-    result = t_evolve(input_pdf, Q0_squared=3.1, Q_squared=10.6,
-                      morp='plus', order='NLO')
+    result = t_evolve(input_pdf, Q0_2=3.1, Q2=10.6,
+                      morp='plus', order=2)
 
 Navigation
 ----------
@@ -49,6 +49,6 @@ __docformat__ = "numpy"
 from .t_evolution import evolve as t_evolve
 from .m_evolution import evolve as m_evolve
 
-__version__ = "3.0.3"
+__version__ = "3.0.4"
 __author__ = "Congzhou M Sha, Bailing Ma"
 __all__ = ['t_evolve', 'm_evolve']

@@ -517,3 +517,27 @@ def test_cli_alpha_num_false_matches_api(tmp_path, input_pdf):
 if __name__ == "__main__":
     # Run tests with pytest
     pytest.main([__file__, "-v"])
+
+
+def test_package_level_example_uses_valid_arguments():
+    """The Python API example in the package docstring must be callable.
+
+    Up to version 3.0.3 it passed `Q0_squared`, `Q_squared` and `order='NLO'`,
+    none of which `evolve()` accepts. The example is extracted from the
+    docstring itself and run on a small input, so the two cannot drift apart.
+    """
+    import re
+    import tparton
+
+    calls = re.findall(r"result = (m_evolve|t_evolve)\((.*?)\)", tparton.__doc__, flags=re.S)
+    assert [name for name, _ in calls] == ['m_evolve', 't_evolve']
+
+    x = np.linspace(0, 1, 30)
+    input_pdf = np.stack((x, x * (1 - x) ** 3)).T
+    # Small grids keep the test fast; they do not appear in the example itself
+    fast = {'m_evolve': dict(n_x=4), 't_evolve': dict(n_t=4, n_z=30)}
+    for name, args in calls:
+        scope = {'input_pdf': input_pdf, 'fn': getattr(tparton, name), 'fast': fast[name]}
+        result = eval(f"fn({args}, **fast)", scope)
+        assert result.shape[0] == 2
+        assert np.all(np.isfinite(result))
